@@ -1,7 +1,7 @@
 {
   "githubRepo": "ronb12/grantpilot",
   "vercelProject": "grantpilot",
-  "productionAlias": "https://grantpilot.vercel.app",
+  "productionAlias": "https://grantpilot-five.vercel.app",
   "neonProjectId": "fragrant-paper-11963896",
   "neonProjectName": "grantpilot",
   "databaseName": "grantpilot",
