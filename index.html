@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GrantPilot</title>
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="apple-touch-icon" href="./app-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;700;800&family=Source+Serif+4:wght@600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="backdrop"></div>
+    <main class="shell">
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Grant Strategy Workspace</p>
+          <h1>GrantPilot</h1>
+          <p class="lede">
+            Find the right opportunities, move proposals through a real pipeline,
+            keep deadlines visible, and manage budget or narrative documents from one grant desk.
+          </p>
+          <div class="hero-actions">
+            <button class="hero-button" type="button" data-open-panel="pipeline">Open Pipeline</button>
+            <button class="ghost-button" type="button" data-open-panel="vault">Review Vault</button>
+          </div>
+        </div>
+        <aside class="hero-card">
+          <span class="hero-card-label">Active proposal</span>
+          <h2 id="spotlightTitle">Loading...</h2>
+          <p id="spotlightMeta">Pulling grant workspace data.</p>
+          <div class="spotlight-grid" id="spotlightGrid"></div>
+        </aside>
+      </section>
+
+      <section class="stats" id="stats"></section>
+
+      <nav class="subnav" aria-label="GrantPilot views">
+        <button class="subnav-tab active" type="button" data-panel-target="overview">Overview</button>
+        <button class="subnav-tab" type="button" data-panel-target="opportunities">Opportunities</button>
+        <button class="subnav-tab" type="button" data-panel-target="pipeline">Pipeline</button>
+        <button class="subnav-tab" type="button" data-panel-target="deadlines">Deadlines</button>
+        <button class="subnav-tab" type="button" data-panel-target="vault">Vault</button>
+      </nav>
+
+      <section class="workspace">
+        <section class="panel active" data-panel="overview">
+          <div class="overview-grid">
+            <article class="card">
+              <h3>Deadline Radar</h3>
+              <div class="stack" id="deadlineRadar"></div>
+            </article>
+            <article class="card">
+              <h3>Forecast Board</h3>
+              <div class="stack" id="forecastBoard"></div>
+            </article>
+            <article class="card">
+              <h3>Document Readiness</h3>
+              <div class="stack" id="documentReadiness"></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="panel" data-panel="opportunities">
+          <div class="panel-layout">
+            <article class="card">
+              <h3>Opportunity Intake</h3>
+              <form id="opportunityForm" class="form-grid">
+                <input name="title" placeholder="Grant title" required />
+                <input name="organization" placeholder="Funding organization" required />
+                <input name="category" placeholder="Category" required />
+                <input name="amount" type="number" min="0" step="1000" placeholder="Award amount" required />
+                <input name="deadline" type="date" required />
+                <input name="fit_score" type="number" min="0" max="100" placeholder="Fit score" required />
+                <select name="status">
+                  <option>Research</option>
+                  <option>Qualified</option>
+                  <option>Applied</option>
+                  <option>Awarded</option>
+                </select>
+                <textarea name="notes" placeholder="Eligibility notes, geographic fit, or data needs"></textarea>
+                <button type="submit">Save Opportunity</button>
+              </form>
+            </article>
+            <article class="card">
+              <h3>Opportunity Board</h3>
+              <div class="record-grid" id="opportunityList"></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="panel" data-panel="pipeline">
+          <div class="panel-layout">
+            <article class="card">
+              <h3>Proposal Builder</h3>
+              <form id="applicationForm" class="form-grid">
+                <select name="opportunity_id" id="applicationOpportunityId"></select>
+                <input name="applicant_name" placeholder="Applicant or organization" required />
+                <input name="owner" placeholder="Owner" />
+                <input name="ask_amount" type="number" min="0" step="1000" placeholder="Ask amount" required />
+                <select name="stage">
+                  <option>Research</option>
+                  <option>Drafting</option>
+                  <option>Review</option>
+                  <option>Submitted</option>
+                  <option>Awarded</option>
+                </select>
+                <select name="forecast">
+                  <option>Pending</option>
+                  <option>Likely</option>
+                  <option>Stretch</option>
+                </select>
+                <input name="submitted_on" type="date" />
+                <textarea name="notes" placeholder="Narrative blockers, budget progress, or partner needs"></textarea>
+                <button type="submit">Create Proposal</button>
+              </form>
+            </article>
+            <article class="card">
+              <h3>Pipeline Board</h3>
+              <div class="record-grid" id="applicationList"></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="panel" data-panel="deadlines">
+          <div class="panel-layout">
+            <article class="card">
+              <h3>Deadline Task</h3>
+              <form id="taskForm" class="form-grid">
+                <select name="application_id" id="taskApplicationId"></select>
+                <input name="title" placeholder="Task title" required />
+                <input name="owner" placeholder="Owner" />
+                <input name="due_date" type="date" />
+                <select name="priority">
+                  <option>High</option>
+                  <option>Medium</option>
+                  <option>Low</option>
+                </select>
+                <select name="status">
+                  <option>Open</option>
+                  <option>In Progress</option>
+                  <option>Done</option>
+                </select>
+                <button type="submit">Add Deadline Task</button>
+              </form>
+            </article>
+            <article class="card">
+              <h3>Deadline Tracker</h3>
+              <div class="record-grid" id="taskList"></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="panel" data-panel="vault">
+          <div class="panel-layout">
+            <article class="card">
+              <h3>Document Vault Record</h3>
+              <form id="documentForm" class="form-grid">
+                <select name="application_id" id="documentApplicationId"></select>
+                <input name="name" placeholder="Document name" required />
+                <input name="doc_type" placeholder="Type: Budget, Narrative, Letter..." required />
+                <input name="location" placeholder="Drive folder or storage path" />
+                <select name="status">
+                  <option>Draft</option>
+                  <option>Review</option>
+                  <option>Ready</option>
+                </select>
+                <textarea name="notes" placeholder="Version notes, attachment status, or signer needs"></textarea>
+                <button type="submit">Save Document</button>
+              </form>
+            </article>
+            <article class="card">
+              <h3>Vault Records</h3>
+              <div class="record-grid" id="documentList"></div>
+            </article>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="./app.js"></script>
+  </body>
+</html>

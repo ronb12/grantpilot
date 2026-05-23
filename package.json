@@ -1,0 +1,13 @@
+{
+  "name": "grantpilot",
+  "version": "1.0.0",
+  "private": true,
+  "description": "GrantPilot production MVP",
+  "scripts": {
+    "check": "node --check app.js && node --check api/_db.js && node --check api/bootstrap.js && node --check api/opportunities.js && node --check api/applications.js && node --check api/tasks.js && node --check api/documents.js"
+  },
+  "dependencies": {
+    "@neondatabase/serverless": "^0.10.4"
+  }
+}
+
